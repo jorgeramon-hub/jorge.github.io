@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="CENTRO IA, prototipo funcional de una plataforma interna de gestión asistida para centros educativos."
+    >
+    <title>CENTRO IA | Plataforma interna de gestión asistida</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-fallback" aria-hidden="true"></div>
+
+    <header class="site-header" id="top">
+      <a class="brand" href="#inicio" aria-label="CENTRO IA, inicio">
+        <span class="brand__mark">CI</span>
+        <span class="brand__text">CENTRO IA</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#profesorado">Profesorado</a>
+        <a href="#direccion">Dirección</a>
+        <a href="#agentes">Agentes IA</a>
+        <a href="#seguridad">Uso responsable</a>
+      </nav>
+
+      <a class="header-action" href="#direccion">Panel interno</a>
+    </header>
+
+    <main>
+      <section id="inicio" class="section hero-section" aria-labelledby="heroTitle">
+        <div class="hero-section__grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Prototipo TFM / datos ficticios</p>
+            <h1 id="heroTitle">CENTRO IA</h1>
+            <p class="hero-subtitle">Plataforma interna de gestión asistida para equipos directivos.</p>
+            <p class="hero-text">
+              Transforma incidencias, necesidades y documentos dispersos en urgencias sugeridas,
+              tareas claras y borradores supervisados.
+            </p>
+            <div class="hero-actions" aria-label="Accesos principales">
+              <button class="button button--primary" type="button" data-scroll-target="#profesorado">
+                Entrar como profesorado
+              </button>
+              <button class="button button--secondary" type="button" data-scroll-target="#direccion">
+                Entrar como equipo directivo
+              </button>
+            </div>
+            <div class="hero-signal-row" aria-label="Garantias del prototipo">
+              <span>Revisión humana</span>
+              <span>Trazabilidad documental</span>
+              <span>Datos ficticios</span>
+            </div>
+          </div>
+
+          <div class="hero-product reveal" aria-label="Vista previa del panel de dirección">
+            <div class="product-window">
+              <div class="product-window__bar">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="product-window__body">
+                <div class="preview-header">
+                  <div>
+                    <p class="preview-kicker">Análisis del centro</p>
+                    <strong>Revisión directiva</strong>
+                  </div>
+                  <span class="status-chip status-chip--review">Humano en control</span>
+                </div>
+                <div class="preview-metrics">
+                  <div>
+                    <span>Abiertas</span>
+                    <strong>14</strong>
+                  </div>
+                  <div>
+                    <span>Urgencia alta</span>
+                    <strong>5</strong>
+                  </div>
+                  <div>
+                    <span>Borradores</span>
+                    <strong>3</strong>
+                  </div>
+                </div>
+                <div class="preview-flow">
+                  <article>
+                    <span class="priority-dot priority-dot--urgent"></span>
+                    <div>
+                      <strong>Convivencia 5.º B</strong>
+                      <p>Plan de Convivencia relacionado</p>
+                    </div>
+                    <em>Urgente</em>
+                  </article>
+                  <article>
+                    <span class="priority-dot priority-dot--high"></span>
+                    <div>
+                      <strong>Comunicación familias</strong>
+                      <p>Protocolo institucional detectado</p>
+                    </div>
+                    <em>Alta</em>
+                  </article>
+                  <article>
+                    <span class="priority-dot priority-dot--medium"></span>
+                    <div>
+                      <strong>Recursos TIC</strong>
+                      <p>Derivación a coordinación digital</p>
+                    </div>
+                    <em>Media</em>
+                  </article>
+                </div>
+              </div>
+            </div>
+            <div class="floating-note floating-note--one">
+              <span>Agente documental</span>
+              <strong>7 coincidencias</strong>
+            </div>
+            <div class="floating-note floating-note--two">
+              <span>Borrador</span>
+              <strong>Pendiente de revisión</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="profesorado" class="section section-band" aria-labelledby="teacherTitle">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Vista de profesorado</p>
+          <h2 id="teacherTitle">Comunicar una necesidad al equipo directivo</h2>
+          <p>
+            El profesorado solo comunica la situación. La plataforma asistida por IA ordena la
+            información después para que dirección pueda revisarla.
+          </p>
+        </div>
+
+        <div class="teacher-layout">
+          <form class="panel intake-form reveal" id="intakeForm">
+            <div class="panel__header">
+              <div>
+                <p class="panel-kicker">Entrada docente</p>
+                <h3>Comunicar una necesidad al equipo directivo</h3>
+              </div>
+              <span class="status-chip">Datos ficticios</span>
+            </div>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Docente ficticio</span>
+                <input type="text" name="teacherName" value="Docente ficticia 01" required>
+              </label>
+
+              <label class="field">
+                <span>Etapa / curso</span>
+                <select name="course" required>
+                  <option value="Infantil 5 años">Infantil 5 años</option>
+                  <option value="2.º Primaria">2.º Primaria</option>
+                  <option value="5.º Primaria" selected>5.º Primaria</option>
+                  <option value="1.º ESO">1.º ESO</option>
+                  <option value="4.º ESO">4.º ESO</option>
+                  <option value="Bachillerato">Bachillerato</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Descripción de la situación</span>
+              <textarea
+                name="description"
+                rows="5"
+                required
+              >Se han repetido varios conflictos durante el recreo y el equipo docente necesita coordinar criterios comunes de seguimiento.</textarea>
+            </label>
+
+            <label class="field">
+              <span>Información adicional opcional</span>
+              <textarea
+                name="additionalInfo"
+                rows="3"
+                placeholder="Añade contexto organizativo, observaciones generales o plazos si procede."
+              ></textarea>
+            </label>
+
+            <label class="field file-field">
+              <span>Archivo o documento aportado opcional</span>
+              <input type="file" name="providedFile" aria-describedby="fileHelp">
+              <small id="fileHelp">Solo se registra el nombre del archivo en esta demo; no se almacena ni se sube ningún documento.</small>
+            </label>
+
+            <button class="button button--primary form-submit" type="submit">
+              Enviar para análisis directivo asistido
+            </button>
+          </form>
+
+          <aside class="panel teacher-feed reveal" aria-labelledby="teacherFeedTitle">
+            <div class="panel__header">
+              <div>
+                <p class="panel-kicker">Registro simulado</p>
+                <h3 id="teacherFeedTitle">Entradas recientes</h3>
+              </div>
+            </div>
+            <div id="teacherFeed" class="teacher-feed__list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="analisis" class="section" aria-labelledby="analysisTitle">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Análisis directivo asistido</p>
+          <h2 id="analysisTitle">La IA ordena la información para dirección</h2>
+          <p>
+            El sistema simulado detecta tipo, urgencia directiva, documentos vinculados y próximos
+            pasos. La decisión final sigue correspondiendo al equipo directivo.
+          </p>
+        </div>
+
+        <div id="analysisResult" class="analysis-stage reveal">
+          <article class="analysis-empty panel">
+            <span class="analysis-empty__mark"></span>
+            <div>
+              <h3>Sin análisis activo</h3>
+              <p>El último envío docente o cualquier incidencia del dashboard aparecerá aquí.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="criterios" class="section" aria-labelledby="criteriaTitle">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Criterios usados por el análisis asistido</p>
+          <h2 id="criteriaTitle">Urgencia estimada según señales configuradas</h2>
+          <p>
+            La urgencia directiva sugerida se estima de forma simulada a partir de criterios definidos
+            por el centro. Cada señal puede ser revisada, activada o descartada por dirección.
+          </p>
+        </div>
+
+        <div class="priority-matrix reveal" id="priorityMatrix" aria-label="Criterios de priorización"></div>
+      </section>
+
+      <section id="direccion" class="section section-band" aria-labelledby="dashboardTitle">
+        <div class="section-heading section-heading--wide reveal">
+          <div>
+            <p class="eyebrow">Vista equipo directivo</p>
+            <h2 id="dashboardTitle">Panel claro de urgencias, tareas y borradores</h2>
+          </div>
+          <p>
+            Las entradas se ordenan por estado operativo para revisar, asignar y cerrar actuaciones
+            sin perder el contexto documental.
+          </p>
+        </div>
+
+        <div class="dashboard-toolbar reveal" aria-label="Contexto operativo del panel">
+          <div>
+            <span>Mesa de revisión</span>
+            <strong>Seguimiento directivo semanal</strong>
+          </div>
+          <div class="dashboard-toolbar__meta" aria-label="Criterios activos">
+            <span>Revisión humana</span>
+            <span>Documentos vinculados</span>
+            <span>Sin decisiones automáticas</span>
+          </div>
+        </div>
+
+        <div class="weekly-impact reveal" aria-labelledby="weeklyImpactTitle">
+          <div class="weekly-impact__header">
+            <div>
+              <p class="panel-kicker">Datos ficticios del prototipo</p>
+              <h3 id="weeklyImpactTitle">Resumen operativo para dirección</h3>
+            </div>
+            <span class="status-chip">Semana simulada</span>
+          </div>
+          <div class="weekly-impact-grid" id="weeklyImpactGrid"></div>
+        </div>
+
+        <div class="summary-grid reveal" id="summaryGrid" aria-label="Resumen del panel"></div>
+        <div class="kanban-board reveal" id="kanbanBoard" aria-label="Incidencias por estado"></div>
+      </section>
+
+      <section id="agentes" class="section" aria-labelledby="agentsTitle">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Agentes de IA</p>
+          <h2 id="agentsTitle">Asistentes especializados, resultados revisables</h2>
+          <p>
+            Cada agente simula una tarea acotada y deja una salida comprensible para que dirección
+            pueda aceptarla, corregirla o descartarla.
+          </p>
+        </div>
+
+        <div class="agent-grid reveal" id="agentGrid"></div>
+      </section>
+
+      <section id="borradores" class="section" aria-labelledby="draftTitle">
+        <div class="draft-layout">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Generador de borradores</p>
+            <h2 id="draftTitle">Textos iniciales para revisión directiva</h2>
+            <p>
+              El redactor simulado prepara una primera versión ajustada al tono institucional,
+              siempre pendiente de validación.
+            </p>
+          </div>
+
+          <div class="panel draft-panel reveal">
+            <div class="draft-options" aria-label="Tipos de borrador">
+              <button type="button" class="draft-option is-active" data-draft-type="docente">
+                Respuesta a docente
+              </button>
+              <button type="button" class="draft-option" data-draft-type="interna">
+                Comunicación interna
+              </button>
+              <button type="button" class="draft-option" data-draft-type="familias">
+                Nota para familias
+              </button>
+              <button type="button" class="draft-option" data-draft-type="acta">
+                Acta breve
+              </button>
+              <button type="button" class="draft-option" data-draft-type="tarea">
+                Tarea para coordinación
+              </button>
+            </div>
+
+            <article class="draft-output" id="draftOutput" aria-live="polite">
+              <span class="status-chip status-chip--draft">Borrador pendiente de revisión por el equipo directivo.</span>
+              <h3>Respuesta a docente</h3>
+              <p>
+                Gracias por trasladar la necesidad. La dirección revisará la información aportada,
+                contrastará el contexto con los documentos internos del centro y definirá los
+                siguientes pasos con el equipo implicado.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="seguridad" class="section section-band safety-section" aria-labelledby="safetyTitle">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Seguridad, límites y uso responsable</p>
+          <h2 id="safetyTitle">La supervisión humana es parte central del sistema</h2>
+          <p>
+            El prototipo delimita de forma explícita el papel de la IA: asistir en la organización,
+            no sustituir la responsabilidad educativa ni administrativa.
+          </p>
+        </div>
+
+        <div class="responsible-control reveal" id="responsibleControl" aria-label="Centro de control responsable"></div>
+
+        <div class="safety-grid reveal">
+          <article class="safety-card safety-card--primary">
+            <h3>Límites funcionales</h3>
+            <ul>
+              <li>No toma decisiones automáticas.</li>
+              <li>No evalúa alumnado.</li>
+              <li>No evalúa profesorado.</li>
+              <li>No sanciona.</li>
+              <li>No diagnostica.</li>
+              <li>No sustituye al equipo directivo.</li>
+              <li>No envía comunicaciones automáticamente.</li>
+              <li>Requiere revisión humana.</li>
+            </ul>
+          </article>
+
+          <article class="safety-card">
+            <h3>Condiciones de implantación real</h3>
+            <p>
+              Utiliza datos ficticios en el prototipo. En una implantación real exigiría protección
+              de datos, permisos por rol, trazabilidad, auditoría y herramientas autorizadas.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Prototipo conceptual desarrollado con datos ficticios para representar una propuesta de mejora
+        de la gestión administrativa mediante IA en centros educativos.
+      </p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
